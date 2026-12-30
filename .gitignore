@@ -1,0 +1,11 @@
+
+# Local application configurations (contain credentials)
+api-gateway/src/main/resources/application.yaml
+auth-service/src/main/resources/application.yml
+discovery-server/src/main/resources/application.yml
+job-service/src/main/resources/application.yaml
+user-service/src/main/resources/application.yml
+
+# IDE and OS files
+.DS_Store
+.idea/
