@@ -5,6 +5,7 @@ import com.connectnow.userservice.dto.UserResponseDto;
 import com.connectnow.userservice.dto.UserUpdateRequestDto;
 import com.connectnow.userservice.service.UserService;
 import jakarta.validation.Valid;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

@@ -19,7 +19,6 @@ import javax.crypto.spec.SecretKeySpec;
 import java.util.*;
 
 @Configuration
-@EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
 

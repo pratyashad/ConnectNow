@@ -6,6 +6,8 @@ import com.connectnow.jobservice.service.JobService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,10 +22,11 @@ public class JobController {
         this.jobService=jobService;
     }
 
+    @PreAuthorize("hasRole('RECRUITER')")
     @PostMapping
-    public ResponseEntity<JobResponseDto> createJob(@Valid @RequestBody JobRequestDto request){
+    public ResponseEntity<JobResponseDto> createJob(@Valid @RequestBody JobRequestDto request, Authentication authentication){
 
-        JobResponseDto response=jobService.createJob(request);
+        JobResponseDto response=jobService.createJob(request,authentication.getName());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -42,6 +45,7 @@ public class JobController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or @jobAuthorizationService.isOwner(#p0, authentication.name)")
     @PutMapping("/{id}")
     public ResponseEntity<JobResponseDto> updateJob(@PathVariable Long id,@Valid @RequestBody JobRequestDto request){
         JobResponseDto response=jobService.updateJob(id,request);
@@ -49,6 +53,7 @@ public class JobController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or @jobAuthorizationService.isOwner(#p0, authentication.name)")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteJob(@PathVariable Long id){
         jobService.deleteJob(id);

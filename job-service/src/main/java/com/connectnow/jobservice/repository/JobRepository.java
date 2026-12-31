@@ -7,5 +7,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface JobRepository extends JpaRepository<Job, Long> {
     boolean existsByTitleAndCompanyNameAndLocationAndRecruiterEmail(String title,String companyName,String location,String recruiterEmail);
-
 }
